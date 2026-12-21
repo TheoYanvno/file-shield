@@ -2,7 +2,7 @@
 
 File integrity and ransomware-behavior detection: baseline a folder, watch every change, and alert on the bursts that look destructive, with a separate backup to restore from.
 
-## What it does
+## Features
 
 - **Baseline** a chosen folder: every file's path, size, modified time, SHA-256, and how random its contents look (Shannon entropy; encrypted data is close to 8 bits per byte).
 - **Watch** the folder every few seconds and record every change as an event: created, modified, deleted, and renamed (paired up by content, or by a new extension added to the old name, the way ransomware renames files). Only files whose size or time changed are hashed again, so large folders stay cheap. It works the same on Windows, macOS and Linux.
@@ -22,9 +22,9 @@ File integrity and ransomware-behavior detection: baseline a folder, watch every
 - **A React dashboard** on this computer only: the alerts (acknowledge each one), what to do, and the event history.
 - **A safe practice lab:** `lab make` fills a new folder with sample files, and `lab attack` imitates ransomware on them (random bytes, `.locked` names, a note). It only runs in a folder it made itself.
 
-## Run it (Windows, macOS or Linux)
+## Run it
 
-Python 3.10 or newer; nothing to install. Keep the database and the backup outside the watched folder.
+Works on Windows, macOS and Linux with Python 3.10 or newer; nothing to install. Keep the database and the backup outside the watched folder.
 
 ```
 python -m fileshield lab make C:\FileShieldLab
@@ -41,15 +41,9 @@ python -m fileshield --db C:\FileShield\fs.db check          # what's different 
 
 Tests: `python -m unittest discover tests`. To rebuild the dashboard: `npm install` then `npm run build`.
 
-## What's next
-
-- Windows file-change notifications (ReadDirectoryChangesW) alongside polling, to catch changes sooner
-- An alert hook (email, a webhook, or a Windows notification)
-- Naming the process making the changes, from Windows' own audit events
-
 ## Built with
 
-Python (standard library: `hashlib`, `sqlite3`, `os.walk`, `http.server`), SQLite, React and esbuild. The plan's C#/.NET version with FileSystemWatcher is left for later; this one polls, which works everywhere and can't miss a change between readings.
+Python (standard library: `hashlib`, `sqlite3`, `http.server`), SQLite, React, esbuild
 
 ## Responsible use
 
